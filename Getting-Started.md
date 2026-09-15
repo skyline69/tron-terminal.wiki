@@ -21,6 +21,7 @@ keys select and change items, and each tab shows its keys at the bottom.
 `Esc` leaves the startup screen and starts your shell.
 
 - `tron --startup` opens the startup screen at any time. Run inside a tron window, it takes over that window.
+- `tron settings`, `tron themes`, `tron shaders`, `tron keys`, `tron tour`, `tron credits`, `tron about` and `tron overview` open that tab directly, skipping the splash. Inside a tron window they open in the window; elsewhere they open a new window.
 - `startup = false` in `config.toml` never shows it. `startup = true` shows it on every launch.
 - `startup_animations = false`, or the environment variable `TRON_STARTUP_ANIMATIONS=0`, turns its animations off.
 
@@ -34,8 +35,25 @@ tron [OPTIONS] [COMMAND]
       --config-dir <DIR>         Use this configuration directory
       --startup                  Show the startup screen: welcome, setup and tour
   -V, --version                  Print the version
+  tron settings                  Change settings with a live preview
+  tron themes                    Preview and pick a color theme
+  tron shaders                   Preview and pick post-processing shaders
+  tron keys                      Show the key bindings
+  tron tour                      Take the tour of tron's features
+  tron credits                   Show who made the themes, shaders and libraries
+  tron about                     Show the version and links
   tron completions <SHELL>       Print shell completions (bash, zsh, fish, ...)
 ```
+
+### The `tron` command
+
+Every tron window has a `tron` command on its `PATH`, whatever way tron was
+installed: from the disk image, as an AppImage, as a Flatpak or with the install
+script. tron writes a small launcher to `~/.local/share/tron/bin/tron` when it
+starts, and it runs the tron that opened the window. `tron settings` therefore
+always works inside tron.
+
+To use `tron` in other terminals too, see [[Installation]] for each package.
 
 Examples:
 

@@ -98,6 +98,13 @@ does the same:
 xattr -dr com.apple.quarantine /Applications/tron.app
 ```
 
+Inside tron windows, the `tron` command is always available. To use it in other
+terminals as well, link it onto your `PATH`:
+
+```sh
+sudo ln -sf /Applications/tron.app/Contents/MacOS/tron /usr/local/bin/tron
+```
+
 ## AppImage
 
 `tron-VERSION-x86_64.AppImage` and `tron-VERSION-aarch64.AppImage` run on any
@@ -109,6 +116,7 @@ chmod +x tron-0.1.0-x86_64.AppImage
 ```
 
 - AppImages need FUSE 2 or 3 to mount themselves. Without it, run `./tron-0.1.0-x86_64.AppImage --appimage-extract-and-run`.
+- Inside tron windows, the `tron` command runs the AppImage. For other terminals, link it: `ln -sf ~/Applications/tron-0.1.0-x86_64.AppImage ~/.local/bin/tron`.
 - For a menu entry and updates, use [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) or [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher). The AppImage carries update information, so they can update it from new releases.
 
 ## Flatpak
@@ -119,6 +127,9 @@ flatpak run dev.tron.Terminal
 ```
 
 The bundle fetches the freedesktop runtime from Flathub the first time.
+
+Inside tron windows, the `tron` command runs the Flatpak. For other terminals,
+add an alias such as `alias tron='flatpak run dev.tron.Terminal'`.
 
 A terminal needs your real shell and tools, so the Flatpak runs shells and
 `tron -e` commands **on the host** through `flatpak-spawn --host`, with job
