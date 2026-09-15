@@ -139,7 +139,7 @@ On macOS, the default shell starts as a login shell, like in Terminal.app.
 |---|---|---|
 | `files` | `[]` | WGSL shaders applied in order; built-in names or files in `shaders/` |
 | `animation` | `"auto"` | `auto`, `always` or `never`; see [[Shaders]] |
-| `fps` | `30` | Frame rate of continuous shader animations; `0` for the display's refresh rate |
+| `fps` | `0` | Frame rate cap of continuous shader animations, such as `30` to save power; `0` follows the display |
 
 ## `[images]`
 

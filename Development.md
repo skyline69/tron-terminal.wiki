@@ -84,13 +84,40 @@ gh workflow run release.yml -f publish=false
 
 The packages then appear as workflow artifacts.
 
-After changing `dist/macos/background.svg` or the app icon, render the PNGs
-again:
+After changing `dist/macos/background.svg`, render the disk image background again:
 
 ```sh
 magick -background none -density 96 dist/macos/background.svg -resize 660x400 -depth 8 dist/macos/background.png
 magick -background none -density 192 dist/macos/background.svg -resize 1320x800 -depth 8 dist/macos/background@2x.png
-magick -background none -density 1536 dist/dev.tron.Terminal.svg -resize 1024x1024 -depth 8 dist/macos/icon-1024.png
+```
+
+### The macOS app icon
+
+macOS 26 draws app icons as Liquid Glass and puts icons that do not follow its
+grid on a gray tile. tron's macOS icon is an Icon Composer bundle,
+`dist/macos/Icon.icon`: square, full-bleed layers that macOS masks and lights
+itself. The layers are rendered from `dist/macos/icon-scene.svg` (the synthwave
+screen) and `dist/macos/icon-letter.svg` (the chrome T, drawn as glass).
+
+The release workflow compiles the bundle with `actool` into `Assets.car`, for
+macOS 26 and later, and `Icon.icns`, for earlier releases. `Info.plist` names both
+with `CFBundleIconName` and `CFBundleIconFile`. Without `actool`, `install.sh`
+and the workflow use `dist/macos/icon-1024.png`: the classic icon on Apple's grid,
+an 824 px body with 185.4 px corners and a soft shadow on the 1024 px canvas.
+
+On a Mac, open `dist/macos/Icon.icon` in Icon Composer to preview and tune the
+glass. After changing the SVGs, render the layers and the classic icon again:
+
+```sh
+cd dist/macos
+magick -background none -density 384 icon-scene.svg -resize 1024x1024 -depth 8 Icon.icon/Assets/scene.png
+magick -background none -density 384 icon-letter.svg -resize 1024x1024 -depth 8 Icon.icon/Assets/letter.png
+magick Icon.icon/Assets/scene.png Icon.icon/Assets/letter.png -composite -resize 824x824 body.png
+magick -size 824x824 xc:none -fill white -draw "roundrectangle 0,0 823,823 185.4,185.4" mask.png
+magick body.png mask.png -compose CopyOpacity -composite rounded.png
+magick -size 1024x1024 xc:none \( rounded.png -background black -shadow 50x14+0+0 \) -gravity center \
+  -geometry +0+12 -composite rounded.png -gravity center -composite -depth 8 icon-1024.png
+rm body.png mask.png rounded.png
 ```
 
 A version that is already tagged is skipped. Commit subjects are plain

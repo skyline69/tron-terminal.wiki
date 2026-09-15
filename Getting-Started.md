@@ -81,6 +81,19 @@ On Linux the defaults use `Ctrl+Shift`; on macOS they use `Cmd`. See
 | `Ctrl+Shift+,` | `Cmd+,` | Reload the configuration |
 | `Ctrl+click` | `Cmd+click` | Open a link |
 
+## The macOS menu bar
+
+On macOS, tron has a menu bar with tron, File, Edit, View, Window and Help
+menus. The menu items show the shortcuts from your [[Key Bindings]], and they
+update when the configuration reloads. Right-click tron in the Dock for
+**New Window**.
+
+The title bar shows the icon of the shell's current folder beside the title.
+Drag it like a file, or Command-click it to see the parent folders. tron takes
+the folder from OSC 7 when the shell reports it, and otherwise reads it from the
+shell process. Until a program sets a title, the window is named after that
+folder, such as `~` or `~/Programming`.
+
 ## Search
 
 `Ctrl+Shift+F` (`Cmd+F` on macOS) opens the search bar. Type to search the
@@ -97,6 +110,7 @@ uppercase letters.
 - `word_separators` under `[selection]` sets which characters end a word for double click.
 - Dropping files on the window inserts their shell-quoted paths.
 - The mouse wheel scrolls 3 lines per step; change it with `multiplier` under `[scrollback]`.
+- On macOS, an overlay scrollbar appears on the right edge while you scroll through the history and fades out a moment later. Hover it to make it wider, drag the thumb to scroll, or click beside the thumb to jump there.
 
 ## Links
 
