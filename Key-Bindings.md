@@ -32,6 +32,7 @@ reported in the window.
 | `shift+end` | `super+end` | `scroll_to_bottom` |
 | | `super+k` | `clear_scrollback` |
 | `ctrl+shift+f` | `super+f` | `search` |
+| `ctrl+shift+p` | `super+shift+p` | `command_palette` |
 | `ctrl+shift+z` | `super+up` | `scroll_to_previous_prompt` |
 | `ctrl+shift+x` | `super+down` | `scroll_to_next_prompt` |
 | `ctrl+shift+g` | `super+shift+up` | `select_command_output` |
@@ -53,7 +54,8 @@ reported in the window.
 | `scroll_to_previous_prompt`, `scroll_to_next_prompt` | Jump between shell prompts (needs [[Shell Integration]]) |
 | `select_command_output` | Select the output of the last command, or of the command at the top of the view |
 | `copy_command_output` | Copy that output to the clipboard |
-| `search` | Open the search bar |
+| `search` | Open the Find box |
+| `command_palette` | Open the command palette, which lists every command to type and run |
 | `new_window` | Open a new window in the current directory |
 | `reload_config` | Reload `config.toml` |
 | `text:...` | Send the text after `text:` to the application |

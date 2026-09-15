@@ -74,7 +74,8 @@ On Linux the defaults use `Ctrl+Shift`; on macOS they use `Cmd`. See
 | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | `Cmd+=` / `Cmd+-` / `Cmd+0` | Bigger / smaller / reset font |
 | `Shift+PageUp` / `Shift+PageDown` | same, or `Cmd+PageUp` / `Cmd+PageDown` | Scroll a page |
 | `Shift+Home` / `Shift+End` | `Cmd+Home` / `Cmd+End` | Scroll to top / bottom |
-| `Ctrl+Shift+F` | `Cmd+F` | Search the scrollback |
+| `Ctrl+Shift+F` | `Cmd+F` | Find in the scrollback |
+| `Ctrl+Shift+P` | `Cmd+Shift+P` | Command palette |
 | `Ctrl+Shift+Z` / `Ctrl+Shift+X` | `Cmd+Up` / `Cmd+Down` | Previous / next shell prompt |
 | `Ctrl+Shift+G` | `Cmd+Shift+Up` | Select the last command's output |
 | `Ctrl+Shift+N` | `Cmd+N` | New window in the current directory |
@@ -96,6 +97,10 @@ and tron quits after the last one.
 shell keeps running behind it and comes back when you close the settings with
 `Esc`.
 
+Right-click or Control-click in a window for a context menu with Copy, Paste,
+Find…, Command Palette…, New Window and Settings…. Programs that use the mouse,
+such as vim or tmux, get the click instead unless you hold `Shift`.
+
 Force click a word, or tap it with three fingers, to look it up in the macOS
 dictionary. tron picks the same word that a double click selects.
 
@@ -105,12 +110,25 @@ the folder from OSC 7 when the shell reports it, and otherwise reads it from the
 shell process. Until a program sets a title, the window is named after that
 folder, such as `~` or `~/Programming`.
 
-## Search
+## Find
 
-`Ctrl+Shift+F` (`Cmd+F` on macOS) opens the search bar. Type to search the
-scrollback. `Enter` jumps to an older match, `Shift+Enter` to a newer one, and
-`Esc` closes the bar. The search ignores case unless the query contains
-uppercase letters.
+`Ctrl+Shift+F` (`Cmd+F` on macOS) opens the Find box at the top right of the
+window. Type to search the scrollback. `Enter` jumps to an older match,
+`Shift+Enter` to a newer one, and `Esc` closes the box. The search ignores case
+unless the query contains uppercase letters.
+
+## Command palette
+
+`Ctrl+Shift+P` (`Cmd+Shift+P` on macOS) opens the command palette at the top
+right of the window. It lists every command with its shortcut: copy and paste,
+command output, scrolling, font size, New Window, Settings, reloading the
+configuration and the help links. Type to filter, by words or by initials (`cco`
+finds Copy Command Output). `Up`, `Down` and `Tab` pick a command, `Enter` runs
+it, and `Esc` closes the palette.
+
+The Find box and the palette are drawn by tron over the terminal and take the
+keys themselves, so programs inside, such as tmux, never see what you type
+there.
 
 ## Selection and the mouse
 
