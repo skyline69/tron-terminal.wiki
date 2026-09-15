@@ -10,11 +10,20 @@ curl -fsSL https://raw.githubusercontent.com/skyline69/tron-terminal/main/instal
 
 What it does:
 
-1. It finds the source. If it runs from a checkout, it uses that checkout. If it runs from an unpacked release archive, it uses the prebuilt binary. Otherwise it clones the repository.
-2. If tron is already installed, it compares the installed version with the new one, then asks before it upgrades, reinstalls or downgrades.
-3. It checks for Rust 1.98 or newer and offers `rustup update stable` when your Rust is older.
-4. On Linux, it checks for the Wayland, xkbcommon and fontconfig development files, a C compiler and `tic`. It offers to install the missing ones with dnf, apt, pacman or zypper.
-5. It builds tron and installs it.
+1. **Prebuilt or build.** When the latest release has an archive for your system, the script asks:
+
+   ```
+   ==> tron 0.1.0 is available prebuilt for x86_64-linux.
+   Install the prebuilt tron 0.1.0 (p), or build 0.1.0 from source (b)? [P/b]
+   ```
+
+   The prebuilt tron installs in seconds and needs no Rust. The default is the prebuilt release, unless the sources to build are newer than it, as in a checkout with unreleased changes. Without a release for your system, the script builds from source and says why: no release yet, an unsupported CPU, or a Linux with glibc older than 2.39.
+2. **Version check.** If tron is already installed, it compares the installed version with the new one, then asks before it upgrades, reinstalls or downgrades.
+3. **Prebuilt:** it downloads the archive, verifies its SHA-256 checksum and checks that the binary finds its libraries.
+4. **Build:** it uses the checkout it runs from, or clones the repository. It checks for Rust 1.98 or newer and offers `rustup update stable` when your Rust is older. On Linux, it checks for the Wayland, xkbcommon and fontconfig development files, a C compiler and `tic`, and offers to install the missing ones with dnf, apt, pacman or zypper. Then it builds tron.
+5. It installs tron.
+
+Run from an unpacked release archive, the script installs the binary in that archive without asking.
 
 To run it from a checkout:
 
@@ -50,11 +59,13 @@ Launchpad find it there. `~/.local/bin/tron` links to the binary inside the app.
 
 | Option | Effect |
 |---|---|
-| `-y`, `--yes` | Answer yes to every question, for scripts and CI |
+| `-y`, `--yes` | Answer yes to every question, for scripts and CI. Picks the prebuilt release unless the sources are newer |
+| `--prebuilt` | Install the prebuilt release without asking; fail when there is none |
+| `--build` | Build from source without asking |
 | `--system` | Install for all users under `/usr/local`, with sudo |
 | `--prefix DIR` | Install under `DIR` |
 | `--source DIR` | Build the checkout in `DIR` |
-| `--ref REF` | Clone and build this branch or tag |
+| `--ref REF` | A release tag such as `v0.1.0` installs that release; a branch name clones and builds that branch |
 | `--uninstall` | Remove what the script installed |
 
 `--uninstall` reads the list of installed files from
