@@ -31,14 +31,23 @@ count the prelude lines that tron puts in front of every shader.
 ```toml
 [shader]
 animation = "auto"   # auto, always or never
+fps = 30             # frame rate of continuous animations, 0 for the display's rate
 ```
 
-- `auto` (default): shaders that read `tron.time` or `tron.frame` redraw every frame. Cursor shaders that read `tron.cursor_change_time` or `tron.previous_cursor` redraw for one second after each cursor move, then stop. All other shaders redraw only when the terminal changes.
-- `always`: redraw every frame.
+- `auto` (default): shaders that read `tron.time` or `tron.frame` animate continuously. Cursor shaders that read `tron.cursor_change_time` or `tron.previous_cursor` animate for one second after each cursor move, then stop. All other shaders redraw only when the terminal changes.
+- `always`: animate continuously.
 - `never`: redraw only when the terminal changes, even for animated shaders.
 
-A background animation keeps the GPU busy while the window is open. Cursor
-shaders cost almost nothing while you are not typing.
+Continuous animations, like backgrounds, run at `fps` frames per second: 30 by
+default, which keeps the GPU mostly idle. Set `fps = 0` to animate at the
+display's refresh rate. Output, typing and cursor shaders are never held back:
+they always draw at the display's rate.
+
+tron saves power around animations:
+
+- While the window has no focus, animations run at 10 frames per second at most.
+- While the window is hidden, minimized or covered, animations stop.
+- When only the animation changes, tron reuses the rendered terminal and runs just the shaders, instead of drawing every glyph again.
 
 ## Built-in shaders
 
