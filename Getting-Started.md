@@ -1,0 +1,93 @@
+# Getting Started
+
+## The startup screen
+
+The first time tron starts, it shows the startup screen before your shell.
+The screen has these tabs:
+
+| Tab | Contents |
+|---|---|
+| Overview | A welcome and what tron can do |
+| Settings | Font, window, cursor and other settings, previewed live |
+| Themes | Every built-in and custom theme, previewed on the terminal |
+| Shaders | Built-in and custom shaders, previewed live |
+| Keys | The key bindings |
+| Tour | A walk through tron's features |
+| Credits | Authors and licenses of the themes, shaders and libraries tron ships with |
+| About | Version and links |
+
+`Tab` and `Shift+Tab` (or the number keys `1` to `8`) switch tabs. The arrow
+keys select and change items, and each tab shows its keys at the bottom.
+`Esc` leaves the startup screen and starts your shell.
+
+- `tron --startup` opens the startup screen at any time. Run inside a tron window, it takes over that window.
+- `startup = false` in `config.toml` never shows it. `startup = true` shows it on every launch.
+- `startup_animations = false`, or the environment variable `TRON_STARTUP_ANIMATIONS=0`, turns its animations off.
+
+## Command line
+
+```
+tron [OPTIONS] [COMMAND]
+
+  -e, --command <PROGRAM>...     Run a program instead of the shell
+  -d, --working-directory <DIR>  Start in this directory
+      --config-dir <DIR>         Use this configuration directory
+      --startup                  Show the startup screen: welcome, setup and tour
+  -V, --version                  Print the version
+  tron completions <SHELL>       Print shell completions (bash, zsh, fish, ...)
+```
+
+Examples:
+
+```sh
+tron -e htop                     # run htop in a new window
+tron -d ~/projects -e nvim .     # open nvim in a directory
+```
+
+## Everyday keys
+
+On Linux the defaults use `Ctrl+Shift`; on macOS they use `Cmd`. See
+[[Key Bindings]] for the full list and how to change the bindings.
+
+| Linux | macOS | Action |
+|---|---|---|
+| `Ctrl+Shift+C` / `Ctrl+Shift+V` | `Cmd+C` / `Cmd+V` | Copy / paste |
+| `Shift+Insert`, middle click | `Shift+Insert`, middle click | Paste the primary selection |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | `Cmd+=` / `Cmd+-` / `Cmd+0` | Bigger / smaller / reset font |
+| `Shift+PageUp` / `Shift+PageDown` | same, or `Cmd+PageUp` / `Cmd+PageDown` | Scroll a page |
+| `Shift+Home` / `Shift+End` | `Cmd+Home` / `Cmd+End` | Scroll to top / bottom |
+| `Ctrl+Shift+F` | `Cmd+F` | Search the scrollback |
+| `Ctrl+Shift+Z` / `Ctrl+Shift+X` | `Cmd+Up` / `Cmd+Down` | Previous / next shell prompt |
+| `Ctrl+Shift+G` | `Cmd+Shift+Up` | Select the last command's output |
+| `Ctrl+Shift+N` | `Cmd+N` | New window in the current directory |
+| `Ctrl+Shift+,` | `Cmd+,` | Reload the configuration |
+| `Ctrl+click` | `Cmd+click` | Open a link |
+
+## Search
+
+`Ctrl+Shift+F` (`Cmd+F` on macOS) opens the search bar. Type to search the
+scrollback. `Enter` jumps to an older match, `Shift+Enter` to a newer one, and
+`Esc` closes the bar. The search ignores case unless the query contains
+uppercase letters.
+
+## Selection and the mouse
+
+- Drag to select. Double click selects a word, triple click a line.
+- `Alt`+drag selects a rectangular block. `Shift`+click extends the selection.
+- When an application uses the mouse (vim, htop, tmux), hold `Shift` to select text anyway.
+- A selection is copied to the primary selection, so middle click pastes it. Set `copy_on_select = false` under `[selection]` to turn that off.
+- `word_separators` under `[selection]` sets which characters end a word for double click.
+- Dropping files on the window inserts their shell-quoted paths.
+- The mouse wheel scrolls 3 lines per step; change it with `multiplier` under `[scrollback]`.
+
+## Links
+
+`Ctrl+click` (`Cmd+click` on macOS) opens a link. tron detects URLs in the
+text and follows OSC 8 hyperlinks that programs such as `ls --hyperlink` print.
+Links open with `xdg-open` on Linux and `open` on macOS; change the command with
+`open_command` under `[links]`.
+
+## Accessibility
+
+tron exposes the screen to screen readers: Orca over AT-SPI on Linux, and
+VoiceOver on macOS. Set `TRON_ACCESSIBILITY=0` to turn this off.
