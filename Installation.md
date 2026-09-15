@@ -82,12 +82,55 @@ before `compinit`:
 fpath=(~/.local/share/zsh/site-functions $fpath)
 ```
 
+## macOS disk image
+
+Download `tron-VERSION-macos.dmg` from the
+[releases page](https://github.com/skyline69/tron-terminal/releases), open it
+and drag tron to Applications. The app is universal: it runs natively on Apple
+Silicon and Intel Macs, on macOS 11 or newer.
+
+tron is not notarized by Apple. The first time you open it, macOS refuses. Then
+either right click tron in Applications and choose **Open**, or allow it under
+**System Settings > Privacy & Security > Open Anyway**. From a terminal, this
+does the same:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/tron.app
+```
+
+## AppImage
+
+`tron-VERSION-x86_64.AppImage` and `tron-VERSION-aarch64.AppImage` run on any
+Linux distribution with glibc 2.34 or newer:
+
+```sh
+chmod +x tron-0.1.0-x86_64.AppImage
+./tron-0.1.0-x86_64.AppImage
+```
+
+- AppImages need FUSE 2 or 3 to mount themselves. Without it, run `./tron-0.1.0-x86_64.AppImage --appimage-extract-and-run`.
+- For a menu entry and updates, use [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) or [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher). The AppImage carries update information, so they can update it from new releases.
+
+## Flatpak
+
+```sh
+flatpak install --user tron-0.1.0-x86_64.flatpak
+flatpak run dev.tron.Terminal
+```
+
+The bundle fetches the freedesktop runtime from Flathub the first time.
+
+A terminal needs your real shell and tools, so the Flatpak runs shells and
+`tron -e` commands **on the host** through `flatpak-spawn --host`, with job
+control and resizing working as usual. It reads the same `~/.config/tron` as
+other installations. Because of this, the Flatpak is not sandboxed in any
+meaningful way: it has access to the host, like any terminal.
+
 ## From a release archive
 
-Each [release](https://github.com/skyline69/tron-terminal/releases) has
-archives with a prebuilt binary for `x86_64-linux`, `aarch64-linux`,
-`x86_64-macos` and `aarch64-macos`. Unpack one and run its install script. It
-needs no Rust:
+Each release has archives with a prebuilt binary for `x86_64-linux`,
+`aarch64-linux`, `x86_64-macos` and `aarch64-macos`. Unpack one and run its
+install script. It needs no Rust:
 
 ```sh
 tar xzf tron-0.1.0-x86_64-linux.tar.gz
@@ -95,7 +138,7 @@ cd tron-0.1.0-x86_64-linux
 ./install.sh
 ```
 
-The Linux archives are built on Ubuntu 24.04 and need glibc 2.39 or newer. On
+The Linux archives are built on AlmaLinux 9 and need glibc 2.34 or newer. On
 older distributions, use the install script to build from source instead.
 
 ## Building by hand
