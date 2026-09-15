@@ -145,6 +145,24 @@ type or click there.
 - The mouse wheel scrolls 3 lines per step; change it with `multiplier` under `[scrollback]`.
 - On macOS, an overlay scrollbar appears on the right edge while you scroll through the history and fades out a moment later. Hover it to make it wider, drag the thumb to scroll, or click beside the thumb to jump there.
 
+## Coding agents
+
+When a coding agent harness starts in a window, a thin line in the color of its
+brand sweeps from the center of the top edge out to both sides and fades. tron
+recognizes Claude Code (`claude`), Codex (`codex`), opencode, pi, Gemini CLI
+(`gemini`), Amp, Crush, Qwen Code (`qwen`) and Cursor's agent (`cursor-agent`),
+also when they run through node, bun or npx, and inside tmux.
+
+Turn the line off with `line = false` under `[harness]`. Colors under
+`[harness.colors]`, by command name, replace the brand colors or add other
+harnesses:
+
+```toml
+[harness.colors]
+claude = "#d97757"
+my-agent = "#44cc88"
+```
+
 ## Links
 
 `Ctrl+click` (`Cmd+click` on macOS) opens a link. tron detects URLs in the

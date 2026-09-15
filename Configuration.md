@@ -169,6 +169,15 @@ On macOS, the default shell starts as a login shell, like in Terminal.app.
 
 See [[Notifications]].
 
+## `[harness]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `line` | `true` | Sweep a glowing line across the top edge when a coding agent harness starts |
+| `colors` | `{}` | Line colors by command name, such as `claude = "#d97757"`. Overrides the brand colors and adds other harnesses |
+
+See [[Getting Started#coding-agents]].
+
 ## `[keybindings]`
 
 See [[Key Bindings]].
