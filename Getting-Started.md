@@ -88,6 +88,17 @@ menus. The menu items show the shortcuts from your [[Key Bindings]], and they
 update when the configuration reloads. Right-click tron in the Dock for
 **New Window**.
 
+All windows run in one tron process, so the Dock shows tron once. New Window
+opens in the current shell's folder. Closing a window closes only that window,
+and tron quits after the last one.
+
+**tron > Settings…** opens the Settings tab in the window you are using. Your
+shell keeps running behind it and comes back when you close the settings with
+`Esc`.
+
+Force click a word, or tap it with three fingers, to look it up in the macOS
+dictionary. tron picks the same word that a double click selects.
+
 The title bar shows the icon of the shell's current folder beside the title.
 Drag it like a file, or Command-click it to see the parent folders. tron takes
 the folder from OSC 7 when the shell reports it, and otherwise reads it from the
