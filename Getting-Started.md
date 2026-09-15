@@ -126,9 +126,13 @@ configuration and the help links. Type to filter, by words or by initials (`cco`
 finds Copy Command Output). `Up`, `Down` and `Tab` pick a command, `Enter` runs
 it, and `Esc` closes the palette.
 
+The palette also works with the mouse: hover a command to highlight it, click
+to run it, and scroll the list with the wheel. A scrollbar on the right border
+shows where you are in the list. Clicking outside the palette closes it.
+
 The Find box and the palette are drawn by tron over the terminal and take the
-keys themselves, so programs inside, such as tmux, never see what you type
-there.
+keys and mouse themselves, so programs inside, such as tmux, never see what you
+type or click there.
 
 ## Selection and the mouse
 
