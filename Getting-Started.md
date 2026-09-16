@@ -80,6 +80,9 @@ On Linux the defaults use `Ctrl+Shift`; on macOS they use `Cmd`. See
 | `Ctrl+Shift+G` | `Cmd+Shift+Up` | Select the last command's output |
 | `Ctrl+Shift+N` | `Cmd+N` | New window in the current directory |
 | `Ctrl+Shift+,` | `Cmd+,` | Reload the configuration |
+| `Ctrl+Shift+Backspace` | `Cmd+Backspace` | Delete the line before the cursor |
+| `Ctrl+Shift+Left` / `Ctrl+Shift+Right` | `Cmd+Left` / `Cmd+Right` | Beginning / end of the line |
+| | `Option+Backspace` | Delete the word before the cursor |
 | `Ctrl+click` | `Cmd+click` | Open a link |
 
 ## The macOS menu bar
@@ -127,7 +130,8 @@ finds Copy Command Output). `Up`, `Down` and `Tab` pick a command, `Enter` runs
 it, and `Esc` closes the palette.
 
 The palette also works with the mouse: hover a command to highlight it, click
-to run it, and scroll the list with the wheel. A scrollbar on the right border
+to run it, and scroll the list with the wheel. The pointer turns into a hand
+over the commands. A scrollbar on the right border
 shows where you are in the list. Clicking outside the palette closes it.
 
 The Find box and the palette are drawn by tron over the terminal and take the
@@ -148,7 +152,10 @@ type or click there.
 ## Coding agents
 
 When a coding agent harness starts in a window, a thin line in the color of its
-brand sweeps from the center of the top edge out to both sides and fades. tron
+brand sweeps from the center of the top edge out to both sides and fades. It
+sweeps only for a harness that just started: switching to a tmux pane or window
+where one already runs, attaching to a tmux session or bringing a suspended one
+back with `fg` leaves the line alone. tron
 recognizes Claude Code (`claude`), Codex (`codex`), opencode, pi, Gemini CLI
 (`gemini`), Amp, Crush, Qwen Code (`qwen`) and Cursor's agent (`cursor-agent`),
 also when they run through node, bun or npx, and inside tmux.
@@ -162,6 +169,20 @@ harnesses:
 claude = "#d97757"
 my-agent = "#44cc88"
 ```
+
+## Updates
+
+Once a day at most, tron asks GitHub for the latest release, with `curl`. When
+a newer one is out, a notice in the bottom right corner of each window tells
+you, with three buttons:
+
+- **Open** opens the release page.
+- **Close** hides the notice until tron starts again.
+- **Don't show again** hides it for that release. The next release shows the notice again.
+
+The buttons take mouse clicks and show a hand pointer; the notice leaves your
+keys to the terminal. Set `check = false` under `[updates]` to never ask
+GitHub.
 
 ## Links
 

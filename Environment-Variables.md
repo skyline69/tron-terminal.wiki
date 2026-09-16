@@ -35,6 +35,8 @@ RUST_LOG=debug tron 2> tron.log
 | `TERM_PROGRAM` | `tron` |
 | `TERM_PROGRAM_VERSION` | tron's version, such as `0.1.0` |
 | `KITTY_WINDOW_ID` | `1`, so tools that look for kitty use the kitty graphics protocol |
+| `LANG` | A UTF-8 locale, only when `LANG`, `LC_ALL` and `LC_CTYPE` are all unset: the macOS locale with `.UTF-8`, else `en_US.UTF-8`, and `C.UTF-8` on Linux |
+| `PATH` | `~/.local/share/tron/bin` first, for the `tron` launcher and the `ssh` and `tmux` wrappers |
 | `TRON_CONFIG_DIR` | tron's configuration directory |
 
 ## Removed for programs
@@ -49,5 +51,5 @@ zellij or another terminal are removed: `TMUX`, `TMUX_PANE`, `STY`, `ZELLIJ`,
 | Path | Contents |
 |---|---|
 | `~/.config/tron/` | `config.toml`, `themes/`, `shaders/` |
-| `~/.local/share/tron/` | Terminfo entry, ssh wrapper, known ssh hosts, startup screen marker |
+| `~/.local/share/tron/` | Terminfo entry, `ssh` and `tmux` wrappers, known ssh hosts, startup screen marker, last update check (`update-check`) |
 | `~/.cache/tron/` | Compiled shader pipeline cache |

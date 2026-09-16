@@ -55,6 +55,39 @@ fallback = ["Symbols Nerd Font Mono", "Noto Color Emoji"]
 
 Box drawing and Powerline glyphs never need a font; tron draws them.
 
+## The cursor stays a block after Neovim exits in tmux
+
+tmux resets the cursor of terminals named `xterm-*` to a steady block, whatever
+the terminfo entry says, so a beam or underline cursor set under `[cursor]`
+turned into a block after a program such as Neovim reset it. tron puts a `tmux`
+wrapper first in the shell's `PATH`. Before tmux attaches the window, it sets
+this override, so resets give back the configured cursor:
+
+```tmux
+set -as terminal-overrides ',xterm-tron:Se=\E[0 q'
+```
+
+tmux reads overrides only when a client attaches. Detach and attach again from a
+tron shell once after upgrading. For tmux started outside tron's shell, such as
+on a remote host, add the line to `~/.tmux.conf`.
+
+## Icons show as underscores in tmux
+
+tmux replaces characters outside ASCII when the locale is not UTF-8. Apps
+started from the macOS Finder or Dock get no locale, so tron sets `LANG` for
+its programs when `LANG`, `LC_ALL` and `LC_CTYPE` are all unset: the macOS
+locale with `.UTF-8` when it is installed, else `en_US.UTF-8`, and `C.UTF-8` on
+Linux. A locale you set is left alone. If you still see underscores, check
+`locale` in the shell and restart the tmux server, which keeps the locale it
+started with.
+
+## A new shell starts in the home directory
+
+Shells start in the directory you asked for while it exists, else in the
+directory tron started in. When that directory is gone, such as on a disk image
+that was ejected, inside tron's own app bundle, or `/` as when tron starts from
+a macOS launcher, the shell starts in the home directory instead.
+
 ## Clipboard does not work in tmux or over ssh
 
 Programs set the clipboard with OSC 52. `osc52 = "copy"`, the default, allows

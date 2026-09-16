@@ -169,6 +169,14 @@ On macOS, the default shell starts as a login shell, like in Terminal.app.
 
 See [[Notifications]].
 
+## `[updates]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `check` | `true` | Look on GitHub for a newer tron at most once a day and show a notice in the window when one is out |
+
+See [[Getting Started#updates]].
+
 ## `[harness]`
 
 | Key | Default | Meaning |
