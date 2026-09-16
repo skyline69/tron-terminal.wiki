@@ -82,6 +82,30 @@ before `compinit`:
 fpath=(~/.local/share/zsh/site-functions $fpath)
 ```
 
+## Homebrew (macOS)
+
+The [skyline69/tap](https://github.com/skyline69/homebrew-tap) tap installs the
+disk image of the latest release:
+
+```sh
+brew install --cask skyline69/tap/tron
+```
+
+This puts `tron.app` in `/Applications` and links the `tron` command into
+Homebrew's `bin`, so it works in every terminal. The cask is updated with each
+release; `brew upgrade --cask tron` installs the new version.
+
+tron is not notarized by Apple, so macOS blocks the first launch. Right click
+tron in Applications and choose **Open**, or clear the quarantine flag:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/tron.app
+```
+
+To remove tron, run `brew uninstall --cask tron`. `brew uninstall --zap --cask
+tron` also deletes the configuration in `~/.config/tron`, the data in
+`~/.local/share/tron` and the cache in `~/.cache/tron`.
+
 ## macOS disk image
 
 Download `tron-VERSION-macos.dmg` from the

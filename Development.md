@@ -75,6 +75,15 @@ Finally it generates release notes and `CHANGELOG.md` with
 [git-cliff](https://git-cliff.org) from `cliff.toml`, writes `SHA256SUMS`, tags
 `vX.Y.Z` and publishes the GitHub release.
 
+After the release is published, the `homebrew` job fills in
+`dist/homebrew/tron.rb` with the version and the checksum of the disk image and
+commits it as `Casks/tron.rb` to
+[skyline69/homebrew-tap](https://github.com/skyline69/homebrew-tap). It needs
+the `HOMEBREW_TAP_TOKEN` secret, a fine-grained token that may write to the
+contents of the tap. Without it, the job warns and the cask keeps naming the
+previous release. Change the cask in `dist/homebrew/tron.rb`, not in the tap,
+since the next release overwrites the tap's copy.
+
 To test packaging changes without releasing, run the workflow by hand with
 `publish` turned off:
 

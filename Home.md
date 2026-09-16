@@ -11,7 +11,7 @@ WGSL shaders, hundreds of themes and hot reloaded configuration.
 
 ## Start here
 
-- **[[Installation]]:** install, upgrade and uninstall on Linux and macOS.
+- **[[Installation]]:** install, upgrade and uninstall on Linux and macOS, also with Homebrew.
 - **[[Getting Started]]:** the startup screen, everyday keys, search and selection.
 - **[[Configuration]]:** every setting in `config.toml`.
 
