@@ -151,6 +151,8 @@ case-insensitive matching.
 - A selection is copied to the primary selection, so middle click pastes it. Set `copy_on_select = false` under `[selection]` to turn that off.
 - `word_separators` under `[selection]` sets which characters end a word for double click.
 - Dropping files on the window inserts their shell-quoted paths.
+- Pasting when the clipboard holds an image instead of text (for example a screenshot) saves it to a private temporary PNG file and pastes its shell-quoted path.
+- Press `Ctrl+Shift+O` (`Cmd+Shift+O` on macOS) to stamp keyboard hint labels on every visible URL, OSC 8 link and `path:line[:col]` file reference. Type a label to open it, or hold `Shift` to copy it; `Esc`, resizing or scrolling cancels.
 - The mouse wheel scrolls 3 lines per step; change it with `multiplier` under `[scrollback]`.
 - On macOS, an overlay scrollbar appears on the right edge while you scroll through the history and fades out a moment later. Hover it to make it wider, drag the thumb to scroll, or click beside the thumb to jump there.
 

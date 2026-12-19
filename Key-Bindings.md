@@ -33,6 +33,7 @@ reported in the window.
 | `shift+end` | `super+end` | `scroll_to_bottom` |
 | | `super+k` | `clear_scrollback` |
 | `ctrl+shift+f` | `super+f` | `search` |
+| `ctrl+shift+o` | `super+shift+o` | `link_hints` |
 | `ctrl+shift+p` | `super+shift+p` | `command_palette` |
 | `ctrl+shift+z` | `super+up` | `scroll_to_previous_prompt` |
 | `ctrl+shift+x` | `super+down` | `scroll_to_next_prompt` |
@@ -59,6 +60,7 @@ reported in the window.
 | `select_command_output` | Select the output of the last command, or of the command at the top of the view |
 | `copy_command_output` | Copy that output to the clipboard |
 | `search` | Open the Find box |
+| `link_hints` | Stamp keyboard labels on visible URLs and file paths to open or copy them |
 | `command_palette` | Open the command palette, which lists every command to type and run |
 | `new_window` | Open a new window in the current directory |
 | `reload_config` | Reload `config.toml` |
