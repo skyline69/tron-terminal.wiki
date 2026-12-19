@@ -62,6 +62,12 @@ precmd() {
 If you also use the prompt marks from [[Shell Integration]], put both into the
 same `precmd` and `preexec` functions.
 
+## Coding agent exit notifications
+
+When a recognized coding agent harness exits back to the shell while the window
+is unfocused, tron sends a notification automatically using the same
+`[notifications]` settings. Turn it off with `notify = false` under `[harness]`.
+
 ## The bell
 
 A bell (`\a`) from a program is separate from notifications:

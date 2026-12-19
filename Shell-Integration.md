@@ -6,6 +6,7 @@ escape sequences. With these marks, tron can:
 - Jump between prompts: `Ctrl+Shift+Z` (previous) and `Ctrl+Shift+X` (next), `Cmd+Up` and `Cmd+Down` on macOS.
 - Select the output of the last command with `Ctrl+Shift+G` (`Cmd+Shift+Up` on macOS). After jumping to a prompt, it selects the output of the command at the top of the view instead.
 - Copy that output with the `copy_command_output` action; see [[Key Bindings]].
+- Draw a green or red tick in the left margin for completed `OSC 133;D;<code>` commands (`exit_marks = true` under `[scrollback]`).
 - Let the shell redraw its prompt when the window is resized, instead of leaving broken prompt lines behind.
 
 ## fish
@@ -47,7 +48,7 @@ preexec_functions+=(_tron_preexec)
 | `OSC 133 ; A ST` | A prompt starts |
 | `OSC 133 ; B ST` | The prompt ends, the command line starts |
 | `OSC 133 ; C ST` | The command runs, its output starts |
-| `OSC 133 ; D ST` | The command finished |
+| `OSC 133 ; D [ ; code ] ST` | The command finished, with optional exit code |
 
 ## Working directory
 

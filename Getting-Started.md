@@ -138,6 +138,11 @@ The Find box and the palette are drawn by tron over the terminal and take the
 keys and mouse themselves, so programs inside, such as tmux, never see what you
 type or click there.
 
+While the Find box is open, every match visible in the viewport is highlighted.
+Press `Alt+R` or `Ctrl+R` (or click `.*`) to toggle regex search, and `Alt+C`
+(or click `smart`/`Aa`/`aa`) to cycle smart, case-sensitive and
+case-insensitive matching.
+
 ## Selection and the mouse
 
 - Drag to select. Double click selects a word, triple click a line.
@@ -157,18 +162,41 @@ sweeps only for a harness that just started: switching to a tmux pane or window
 where one already runs, attaching to a tmux session or bringing a suspended one
 back with `fg` leaves the line alone. tron
 recognizes Claude Code (`claude`), Codex (`codex`), opencode, pi, Gemini CLI
-(`gemini`), Amp, Crush, Qwen Code (`qwen`) and Cursor's agent (`cursor-agent`),
-also when they run through node, bun or npx, and inside tmux.
+(`gemini`), Antigravity CLI (`agy`), Amp, Crush, Qwen Code (`qwen`) and
+Cursor's agent (`cursor-agent`), also when they run through node, bun or npx,
+and inside tmux.
 
-Turn the line off with `line = false` under `[harness]`. Colors under
-`[harness.colors]`, by command name, replace the brand colors or add other
-harnesses:
+When a harness exits back to the shell while the window is unfocused, tron
+sends a desktop notification (`notify = false` under `[harness]` turns it off).
+New text written by the harness can also fade in with `fade_in = true` (opt-in,
+duration controlled by `fade_in_ms = 150`).
+
+Turn the line off with `line = false` under `[harness]`. Tables under
+`[harness]` override colors, themes and shaders by command name:
 
 ```toml
 [harness.colors]
 claude = "#d97757"
 my-agent = "#44cc88"
+
+[harness.themes]
+agy = "tokyonight-storm"
+
+[harness.shaders]
+claude = ["bloom.wgsl"]
 ```
+
+Run `tron agents` inside tron to pick per-agent themes and shaders with a live
+preview.
+
+## Secure input
+
+While a program waits for hidden line input such as a password prompt
+(canonical mode on with echo off — raw-mode TUIs do not trigger it), tron shows
+an animated emerald top-edge glow bar, tints the cursor emerald and places a
+translucent padlock card in the clearest corner (falling back to a compact
+padlock pill in narrow windows). Disable with `secure_input_indicator = false`
+under `[window]`.
 
 ## Updates
 

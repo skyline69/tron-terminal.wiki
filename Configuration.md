@@ -14,7 +14,7 @@ every key is optional: remove a key to get its default.
 - **Hot reload.** tron watches this directory and applies changes to open windows as you save. `Ctrl+Shift+,` (`Cmd+,` on macOS) reloads by hand.
 - **Errors.** A mistake, such as an unknown key or a wrong value, is shown in the window for 15 seconds and logged. tron then runs with the valid parts.
 - **Other directories.** `tron --config-dir DIR` or the environment variable `TRON_CONFIG_DIR` point tron at another configuration directory.
-- **Startup screen.** The Settings, Themes and Shaders tabs of `tron --startup` edit this file for you, with a live preview.
+- **Startup screen.** The Settings, Themes, Shaders and Agents tabs of `tron --startup` edit this file for you, with a live preview.
 
 ## Top level
 
@@ -71,6 +71,10 @@ by tron to fit every cell exactly, whatever the font.
 | `columns`, `rows` | `100`, `30` | Initial window size in cells |
 | `close_on_exit` | `true` | Close the window when the shell exits. `false` keeps it open until a key press |
 | `option_as_alt` | `"none"` | macOS: Option keys that act as Alt: `none`, `left`, `right` or `both` |
+| `secure_input_indicator` | `true` | Show an animated emerald top-edge bar, emerald cursor and padlock card while a program turns off echo for a password prompt |
+| `background_image` | none | Path to a PNG or JPEG image drawn behind terminal cells (before post-shaders). Files in `~/.config/tron/backgrounds/` appear in `tron settings` |
+| `background_image_opacity` | `0.35` | Opacity of the background image from `0.0` to `1.0` |
+| `background_image_fit` | `"cover"` | How the background image fills the window: `cover`, `contain` or `stretch` |
 
 ## `[cursor]`
 
@@ -97,6 +101,8 @@ normal = ["#1b2230", "#ff5c75", "#5ce6a6", "#ffc86b", "#4f9dff", "#c38bff", "#4f
 bright = ["#4a5568", "#ff8095", "#86f0bf", "#ffd99a", "#7fb8ff", "#d6adff", "#8ae6ff", "#eef4f8"]
 # Draw bold text in ANSI colors 0-7 with the bright variant.
 bold_is_bright = false
+# Minimum WCAG contrast ratio between foreground and background (1.0 disables, up to 21.0).
+minimum_contrast = 1.0
 ```
 
 ## `[scrollback]`
@@ -105,6 +111,7 @@ bold_is_bright = false
 |---|---|---|
 | `lines` | `10000` | Lines kept in history |
 | `multiplier` | `3.0` | Lines per mouse wheel step |
+| `exit_marks` | `true` | Draw a green or red tick in the left margin for completed `OSC 133;D;<code>` commands |
 
 ## `[shell]`
 
@@ -182,9 +189,15 @@ See [[Getting Started#updates]].
 | Key | Default | Meaning |
 |---|---|---|
 | `line` | `true` | Sweep a glowing line across the top edge when a coding agent harness starts |
+| `fade_in` | `false` | Fade in new text written by the harness (typed text and screenfuls show at once) |
+| `fade_in_ms` | `150` | Duration of the fade-in in milliseconds when `fade_in` is `true` (`0` shows at once) |
+| `notify` | `true` | Send a desktop notification when a harness exits while the window is unfocused |
 | `colors` | `{}` | Line colors by command name, such as `claude = "#d97757"`. Overrides the brand colors and adds other harnesses |
+| `themes` | `{}` | Theme overrides by command name, applied while that harness runs |
+| `shaders` | `{}` | Shader chain overrides by command name, applied while that harness runs |
 
-See [[Getting Started#coding-agents]].
+See [[Getting Started#coding-agents]]. Run `tron agents` to pick per-agent
+themes and shaders with a live preview.
 
 ## `[keybindings]`
 
