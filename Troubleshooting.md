@@ -102,6 +102,7 @@ selection for middle click paste.
 ## Notifications do not show
 
 - On Linux, install `notify-send` (package `libnotify` or `libnotify-bin`).
+- On macOS, native banners with click-to-focus require running from `tron.app` (for dev builds, use `cargo xtask macos-bundle --run`). Bare binaries fall back to `osascript`.
 - The default `mode = "unfocused"` shows notifications only while tron has no focus. Use `mode = "always"` to test.
 
 ## Slow start or high GPU use

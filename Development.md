@@ -12,7 +12,15 @@ cargo build --release
 ```
 
 Development builds optimize dependencies, so `cargo run` stays usable for
-testing.
+testing. On macOS, build and launch an ad-hoc signed `tron.app` bundle (needed
+for native `UNUserNotificationCenter` banners and click-to-focus) with:
+
+```sh
+cargo xtask macos-bundle --run
+```
+
+Pass `--release` for a release bundle or `--out PATH` to choose the output
+location.
 
 ## Checks
 

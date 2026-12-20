@@ -8,6 +8,16 @@ Set `theme` at the top of `~/.config/tron/config.toml`:
 theme = "catppuccin-mocha"
 ```
 
+To follow OS light and dark appearance changes automatically, set
+`theme_light` and `theme_dark` (each falls back to `theme` if unset). Programs
+listening for DEC mode `2031` receive color scheme updates immediately when the
+theme flips:
+
+```toml
+theme_light = "tron-light"
+theme_dark = "catppuccin-mocha"
+```
+
 The easiest way to pick one is the **Themes** tab of the startup screen
 (`tron --startup`). It previews every theme on your terminal and saves your
 choice.
@@ -69,8 +79,9 @@ bold_is_bright = true
 
 ```toml
 [window]
-opacity = 0.9     # 0.0 to 1.0
-blur = true       # blur what is behind the window, where the compositor supports it (KDE Plasma)
+opacity = 0.9                    # 0.0 to 1.0
+blur = true                      # macOS (NSVisualEffectView) and supporting Wayland compositors (KDE Plasma)
+blur_material = "fullscreen-ui"  # macOS blur material when blur = true
 ```
 
 Shaders keep a translucent window translucent. See [[Writing Shaders]] for how

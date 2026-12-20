@@ -30,7 +30,10 @@ command = "notify-send"
 ```
 
 On Linux, tron runs `notify-send`, from `libnotify` (Fedora) or `libnotify-bin`
-(Debian and Ubuntu). On macOS it shows the notification through `osascript`.
+(Debian and Ubuntu). On macOS, when running from `tron.app` with the default
+`command = "osascript"`, tron posts native `UNUserNotificationCenter` banners
+and focuses the originating window when you click a banner. Bare binaries run
+outside an app bundle fall back to `osascript`.
 
 ## Notify when a long command finishes
 
@@ -62,11 +65,21 @@ precmd() {
 If you also use the prompt marks from [[Shell Integration]], put both into the
 same `precmd` and `preexec` functions.
 
-## Coding agent exit notifications
+## Coding agent notifications
 
-When a recognized coding agent harness exits back to the shell while the window
-is unfocused, tron sends a notification automatically using the same
-`[notifications]` settings. Turn it off with `notify = false` under `[harness]`.
+For recognized coding agent harnesses (including harnesses run inside `tmux` or
+over `ssh` remote commands), tron sends deduplicated notifications when:
+
+- The agent emits an explicit notification (`OSC 9`, `99`, or `777`), finishes
+  progress reporting (`OSC 9;4`), or rings the bell while unfocused.
+- Working output goes quiet for `idle_seconds` (default `4`, toggle with
+  `idle_notify = false`).
+- The harness process group exits while the window is unfocused (switching
+  panes or detaching `tmux` does not trigger an exit notice).
+
+Turn notifications off globally with `notify = false` under `[harness]`, or
+per agent under `[harness.notify_on]` (for example `agy = false`). All
+harness notifications respect `[notifications].mode`.
 
 ## The bell
 

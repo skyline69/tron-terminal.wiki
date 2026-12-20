@@ -166,10 +166,12 @@ back with `fg` leaves the line alone. tron
 recognizes Claude Code (`claude`), Codex (`codex`), opencode, pi, Gemini CLI
 (`gemini`), Antigravity CLI (`agy`), Amp, Crush, Qwen Code (`qwen`) and
 Cursor's agent (`cursor-agent`), also when they run through node, bun or npx,
-and inside tmux.
+and inside tmux or over `ssh` remote commands.
 
-When a harness exits back to the shell while the window is unfocused, tron
-sends a desktop notification (`notify = false` under `[harness]` turns it off).
+When a harness completes a turn (explicit notification, progress completion,
+unfocused bell, or `idle_seconds` of quiet after working output) or its
+process group exits while unfocused, tron sends a desktop notification
+(`notify = false`, `idle_notify = false`, or `[harness.notify_on]` turn it off).
 New text written by the harness can also fade in with `fade_in = true` (opt-in,
 duration controlled by `fade_in_ms = 150`).
 

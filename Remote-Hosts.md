@@ -10,12 +10,17 @@ errors like `'xterm-tron': unknown terminal type`.
 tron puts a small `ssh` wrapper first in the shell's `PATH`. Before the first
 interactive session to a host:
 
-1. The wrapper copies the terminfo entry to `~/.terminfo` on the host with `tic`.
-2. It opens your session over the same connection, so you authenticate only once.
+1. The wrapper probes the remote host with `-o RequestTTY=no` over a short `ControlPath` (staying within macOS socket-path limits) and strips `-L`, `-R`, and `-D` forwarding flags from the probe.
+2. If `xterm-tron` is missing or stale, it installs or refreshes `~/.terminfo` with `tic` over the same connection, so you authenticate only once.
 3. It remembers the host in `ssh-terminfo-hosts` in tron's data directory (`~/.local/share/tron` on Linux), so later sessions skip the copy.
 
-Hosts without `tic`, and non-interactive uses like `scp` or `ssh host command`,
-get `TERM=xterm-256color` instead. Nothing in `~/.ssh/config` changes.
+Hosts without `tic`, and non-interactive uses (`scp`, `ssh host command`, `RequestTTY no`), get `TERM=xterm-256color` instead. Interactive `ssh -t host command` sessions and `RemoteCommand` configurations still install the entry. Nothing in `~/.ssh/config` changes.
+
+When you return from a remote session, tron clears stale remote `OSC 7` directories so new windows do not inherit a remote path.
+
+## tmux
+
+tron also places a `tmux` wrapper first in `PATH`. When attaching with `TERM=xterm-tron`, it sets `Se=\E[0 q` in `terminal-overrides` and, on tmux 3.2 and newer, enables `terminal-features` covering `256`, `RGB`, `bpaste`, `ccolour`, `clipboard`, `cstyle`, `extkeys`, `focus`, `hyperlinks`, `margins`, `osc7`, `overline`, `progressbar`, `rectfill`, `sixel`, `strikethrough`, `sync`, `title`, and `usstyle`. Detach and reattach older tmux sessions (or restart the server) so they pick up updated features such as `sync`.
 
 ## docker, sudo and others
 

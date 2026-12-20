@@ -25,6 +25,9 @@ startup = true
 startup_animations = true
 # A built-in theme or themes/<name>.toml.
 theme = "tron"
+# Follow OS light/dark appearance automatically (each falls back to `theme`).
+# theme_light = "tron-light"
+# theme_dark = "tron"
 ```
 
 ## `[font]`
@@ -55,6 +58,8 @@ bidi = true
 | `variations` | none | Variable font axes, such as `wght` and `wdth` |
 | `hinting` | `"auto"` | Outline hinting: `auto` (on below 1.5x display scale), `on` or `off` |
 | `bidi` | `true` | Reorder rows with right-to-left text (Arabic, Hebrew) for display |
+| `adjust_cell_width` | `1.0` | Multiplier on cell width (`0.5` to `2.0`) |
+| `adjust_cell_height` | `1.0` | Multiplier on cell height (`0.5` to `3.0`); keeps the baseline centered |
 
 Box drawing, block elements, Braille patterns and Powerline glyphs are drawn
 by tron to fit every cell exactly, whatever the font.
@@ -65,8 +70,12 @@ by tron to fit every cell exactly, whatever the font.
 |---|---|---|
 | `title` | `"tron"` | Window title, until a program sets one |
 | `padding_x`, `padding_y` | `10`, `8` | Space around the text, in logical pixels |
+| `center_grid` | `true` | Split remainder pixels evenly across opposite edges around the cell grid |
 | `opacity` | `1.0` | Background opacity from `0.0` to `1.0` |
-| `blur` | `false` | Blur what is behind a translucent window, where the compositor supports it (KDE Plasma) |
+| `unfocused_opacity` | `1.0` | Background opacity while unfocused (`0.1` to `1.0`) |
+| `unfocused_dim` | `0.0` | Dim content toward the background while unfocused (`0.0` to `0.8`) |
+| `blur` | `false` | Blur what is behind a translucent window on macOS (`NSVisualEffectView`) and supporting Wayland compositors (KDE Plasma) |
+| `blur_material` | `"fullscreen-ui"` | macOS blur material when `blur = true`: `fullscreen-ui`, `hud-window`, `menu`, `popover`, `sidebar`, `selection`, `titlebar`, `header-view`, `tooltip` or `under-window-background` |
 | `decorations` | `true` | Window title bar and borders |
 | `columns`, `rows` | `100`, `30` | Initial window size in cells |
 | `close_on_exit` | `true` | Close the window when the shell exits. `false` keeps it open until a key press |
@@ -83,6 +92,11 @@ by tron to fit every cell exactly, whatever the font.
 | `shape` | `"block"` | `block`, `beam` or `underline` |
 | `blinking` | `"app"` | `app` blinks when the application asks for it; `always` or `never` override that |
 | `blink_interval_ms` | `530` | Blink interval |
+| `smooth` | `true` | Glide the cursor smoothly between cells while snapping on scrolls, `tmux` scroll regions, prompt redraws, and submit/reset keys |
+| `smooth_ms` | `70` | Duration of smooth cursor glides in milliseconds (`0` snaps immediately) |
+| `fade_blink` | `true` | Ease cursor opacity smoothly while blinking instead of snapping on and off |
+| `beam_width` | unset | Beam cursor width in logical pixels (minimum `1`). Unset uses font stroke width |
+| `underline_height` | unset | Underline cursor height in logical pixels (minimum `1`). Unset uses twice font stroke width |
 
 ## `[colors]`
 
@@ -112,6 +126,8 @@ minimum_contrast = 1.0
 | `lines` | `10000` | Lines kept in history |
 | `multiplier` | `3.0` | Lines per mouse wheel step |
 | `exit_marks` | `true` | Draw a green or red tick in the left margin for completed `OSC 133;D;<code>` commands |
+| `command_dividers` | `false` | Draw a faint horizontal divider above each `OSC 133` prompt line after command output |
+| `command_highlight` | `true` | Tint the `OSC 133` command block containing the active selection |
 
 ## `[shell]`
 
@@ -172,7 +188,7 @@ On macOS, the default shell starts as a login shell, like in Terminal.app.
 | Key | Default | Meaning |
 |---|---|---|
 | `mode` | `"unfocused"` | Desktop notifications from applications: `never`, `unfocused` or `always` |
-| `command` | `notify-send`, `osascript` on macOS | Command run as `command --app-name tron -- title body` |
+| `command` | `notify-send`, `osascript` on macOS | Command run as `command --app-name tron -- title body`. On macOS, default `osascript` uses native `UNUserNotificationCenter` banners inside `tron.app` (with click-to-focus) and falls back to `osascript` outside a bundle |
 
 See [[Notifications]].
 
@@ -191,7 +207,10 @@ See [[Getting Started#updates]].
 | `line` | `true` | Sweep a glowing line across the top edge when a coding agent harness starts |
 | `fade_in` | `false` | Fade in new text written by the harness (typed text and screenfuls show at once) |
 | `fade_in_ms` | `150` | Duration of the fade-in in milliseconds when `fade_in` is `true` (`0` shows at once) |
-| `notify` | `true` | Send a desktop notification when a harness exits while the window is unfocused |
+| `notify` | `true` | Send desktop notifications for harness turns, progress completion, unfocused bells, and exits |
+| `idle_notify` | `true` | Notify when a harness turn goes idle after working output |
+| `idle_seconds` | `4` | Quiet seconds required before an idle turn notification fires (minimum `1`) |
+| `notify_on` | `{}` | Optional per-harness notification overrides, such as `claude = false` |
 | `colors` | `{}` | Line colors by command name, such as `claude = "#d97757"`. Overrides the brand colors and adds other harnesses |
 | `themes` | `{}` | Theme overrides by command name, applied while that harness runs |
 | `shaders` | `{}` | Shader chain overrides by command name, applied while that harness runs |
